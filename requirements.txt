@@ -1,0 +1,11 @@
+# PersonaCore AI - Local Windows Edition
+
+# Optional Transformers / PyTorch backend
+transformers>=4.45
+torch
+accelerate
+safetensors
+huggingface_hub
+
+# Optional legacy Streamlit interface
+streamlit>=1.40

@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PersonaCore AI</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background: #080b1d;
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+
+    background: linear-gradient(
+        125deg,
+        #080b1d,
+        #171344,
+        #102b49,
+        #241044,
+        #080b1d
+    );
+
+    background-size: 400% 400%;
+    animation: gradientMove 12s ease infinite;
+}
+
+@keyframes gradientMove {
+
+    0% { background-position: 0% 50%; }
+    25% { background-position: 50% 100%; }
+    50% { background-position: 100% 50%; }
+    75% { background-position: 50% 0%; }
+    100% { background-position: 0% 50%; }
+
+}
+
+.orb {
+    position: fixed;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.42;
+    pointer-events: none;
+}
+
+.orb.one {
+    background: #9333ea;
+    top: 5%;
+    left: 5%;
+    animation: orbOne 9s ease-in-out infinite alternate;
+}
+
+.orb.two {
+    background: #0284c7;
+    bottom: 0;
+    right: 5%;
+    animation: orbTwo 11s ease-in-out infinite alternate;
+}
+
+.orb.three {
+    background: #ec4899;
+    top: 35%;
+    left: 40%;
+    animation: orbThree 13s ease-in-out infinite alternate;
+}
+
+@keyframes orbOne {
+    to { transform: translate(180px,130px) scale(1.3); }
+}
+
+@keyframes orbTwo {
+    to { transform: translate(-160px,-120px) scale(1.4); }
+}
+
+@keyframes orbThree {
+    to { transform: translate(100px,-150px) scale(1.25); }
+}
+
+#particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    bottom: -15px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #c4b5fd;
+    box-shadow: 0 0 12px #a78bfa;
+    animation: particleRise linear infinite;
+}
+
+@keyframes particleRise {
+
+    0% {
+        transform: translateY(0) translateX(0);
+        opacity: 0;
+    }
+
+    15% { opacity: .8; }
+    85% { opacity: .7; }
+
+    100% {
+        transform: translateY(-110vh) translateX(60px);
+        opacity: 0;
+    }
+
+}
+
+.app {
+    width: min(1050px,94%);
+    margin: 25px auto;
+}
+
+.header {
+    text-align: center;
+    padding: 25px 10px;
+}
+
+.logo {
+    display: inline-grid;
+    place-items: center;
+    width: 70px;
+    height: 70px;
+    font-size: 34px;
+    border-radius: 22px;
+    background: linear-gradient(135deg,#6366f1,#a855f7);
+    box-shadow: 0 0 40px #8b5cf6;
+    animation: logoFloat 2.5s ease-in-out infinite;
+    margin-bottom: 15px;
+}
+
+@keyframes logoFloat {
+
+    0%,100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-12px) rotate(5deg); }
+
+}
+
+.header h1 {
+    font-size: clamp(30px,5vw,46px);
+    font-weight: 800;
+    background: linear-gradient(90deg,#fff,#a5b4fc,#e9d5ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.header p {
+    color: #c4c7e8;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 16px;
+    border: 1px solid #ffffff25;
+    border-radius: 30px;
+    background: #ffffff0c;
+    margin-top: 16px;
+    font-size: 12px;
+    color: #d1fae5;
+}
+
+.green-dot {
+    width: 8px;
+    height: 8px;
+    background: #4ade80;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #4ade80;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    50% { box-shadow: 0 0 20px 5px #4ade8066; }
+}
+
+.panel {
+    border: 1px solid #ffffff35;
+    border-radius: 24px;
+    background: #11152ddd;
+    backdrop-filter: blur(22px);
+    box-shadow: 0 25px 80px #00000055;
+    overflow: hidden;
+}
+
+.panel-top {
+    padding: 18px 22px;
+    border-bottom: 1px solid #ffffff18;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.panel-title {
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.panel-sub {
+    font-size: 11px;
+    color: #a5a9c9;
+    margin-top: 5px;
+}
+
+.clear {
+    padding: 10px 13px;
+    color: white;
+    background: #ffffff12;
+    border: 1px solid #ffffff22;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.messages {
+    height: 430px;
+    overflow-y: auto;
+    padding: 23px;
+    scroll-behavior: smooth;
+}
+
+.welcome {
+    text-align: center;
+    padding: 40px 10px;
+    color: #dbeafe;
+}
+
+.welcome .big {
+    font-size: 55px;
+    margin-bottom: 15px;
+    animation: welcomeGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes welcomeGlow {
+    to { filter: drop-shadow(0 0 18px #a78bfa); }
+}
+
+.welcome h2 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    font-size: 13px;
+    color: #a5b4d4;
+    line-height: 1.8;
+}
+
+.message {
+    display: flex;
+    gap: 11px;
+    margin: 17px 0;
+    animation: messageIn .35s ease;
+}
+
+@keyframes messageIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+.message.user {
+    flex-direction: row-reverse;
+}
+
+.avatar {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: linear-gradient(135deg,#6366f1,#9333ea);
+    font-size: 18px;
+}
+
+.user .avatar {
+    background: linear-gradient(135deg,#0284c7,#2563eb);
+}
+
+.bubble {
+    max-width: 80%;
+    padding: 14px 16px;
+    border-radius: 16px;
+    line-height: 1.7;
+    font-size: 14px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: #ffffff12;
+    border: 1px solid #ffffff15;
+}
+
+.user .bubble {
+    background: linear-gradient(135deg,#3730a3,#4f46e5);
+}
+
+.message-name {
+    display: block;
+    font-size: 10px;
+    color: #c4b5fd;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.typing {
+    display: flex;
+    gap: 5px;
+    padding: 8px 0;
+}
+
+.typing span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #c4b5fd;
+    animation: bounce 1s infinite;
+}
+
+.typing span:nth-child(2) { animation-delay: .15s; }
+.typing span:nth-child(3) { animation-delay: .3s; }
+
+@keyframes bounce {
+
+    0%,60%,100% { transform: translateY(0); }
+    30% { transform: translateY(-8px); }
+
+}
+
+.suggestions {
+    padding: 13px 22px 18px;
+    border-top: 1px solid #ffffff12;
+}
+
+.suggestions-title {
+    font-size: 11px;
+    color: #a5b4d4;
+    margin-bottom: 12px;
+}
+
+.chips {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+.chip {
+    color: #ddd6fe;
+    background: #8b5cf61a;
+    border: 1px solid #8b5cf644;
+    border-radius: 30px;
+    padding: 9px 13px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.chip:hover {
+    background: #8b5cf655;
+    transform: translateY(-3px);
+}
+
+.input-area {
+    padding: 18px 20px 20px;
+    border-top: 1px solid #ffffff18;
+    background: #080b1d55;
+}
+
+.input-row {
+    display: flex;
+    gap: 10px;
+}
+
+textarea {
+    flex: 1;
+    min-width: 0;
+    resize: none;
+    height: 55px;
+    padding: 16px;
+    border: 1px solid #ffffff25;
+    border-radius: 14px;
+    background: #ffffff0b;
+    color: white;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+textarea:focus {
+    border-color: #a78bfa;
+    box-shadow: 0 0 15px #8b5cf633;
+}
+
+textarea::placeholder {
+    color: #9299b7;
+}
+
+.send {
+    min-width: 105px;
+    padding: 0 18px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg,#6366f1,#9333ea);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.send:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px #8b5cf677;
+}
+
+.send:disabled {
+    opacity: .55;
+    cursor: wait;
+}
+
+.hint {
+    text-align: center;
+    color: #9299b7;
+    font-size: 10px;
+    margin-top: 11px;
+}
+
+.footer {
+    text-align: center;
+    color: #9ca3c7;
+    font-size: 11px;
+    padding: 22px;
+}
+
+@media(max-width:600px) {
+
+    .app {
+        width: 96%;
+        margin: 12px auto;
+    }
+
+    .messages {
+        height: 55vh;
+        padding: 14px;
+    }
+
+    .bubble {
+        max-width: 86%;
+        font-size: 13px;
+    }
+
+    .send {
+        min-width: 75px;
+        padding: 0 10px;
+    }
+
+}
+
+@media(prefers-reduced-motion: reduce) {
+
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="orb one"></div>
+<div class="orb two"></div>
+<div class="orb three"></div>
+
+<div id="particles"></div>
+
+<div class="app">
+
+<header class="header">
+
+    <div class="logo">🧠</div>
+
+    <h1>PersonaCore AI</h1>
+
+    <p>Your Personal Identity Intelligence Assistant</p>
+
+    <div class="status" id="statusBadge">
+        <span class="green-dot" id="statusDot"></span>
+        <span id="statusText">AI Assistant Ready</span>
+    </div>
+
+</header>
+
+<section class="panel">
+
+<div class="panel-top">
+
+    <div>
+        <div class="panel-title">🤖 PersonaCore Assistant</div>
+        <div class="panel-sub">Your personal AI conversation</div>
+    </div>
+
+    <button class="clear" onclick="clearChat()">
+        🧹 Clear Memory
+    </button>
+
+</div>
+
+<div class="messages" id="messages">
+
+    <div class="welcome" id="welcome">
+
+        <div class="big">✨</div>
+
+        <h2>Welcome to PersonaCore AI!</h2>
+
+        <p>
+            Your personal AI assistant is ready.<br>
+            Ask about your identity, family, education, skills,
+            projects, experiences and career.
+        </p>
+
+    </div>
+
+</div>
+
+<div class="suggestions">
+
+    <div class="suggestions-title">💡 Try asking</div>
+
+    <div class="chips">
+
+        <button class="chip"
+            onclick="suggest('Tell me about myself')">
+            👤 About me
+        </button>
+
+        <button class="chip"
+            onclick="suggest('What is my father name?')">
+            👨 My family
+        </button>
+
+        <button class="chip"
+            onclick="suggest('What are my technical skills?')">
+            💻 My skills
+        </button>
+
+        <button class="chip"
+            onclick="suggest('List all my projects')">
+            🚀 My projects
+        </button>
+
+        <button class="chip"
+            onclick="suggest('Tell me about my education')">
+            🎓 Education
+        </button>
+
+        <button class="chip"
+            onclick="suggest('What are my career goals?')">
+            🎯 My goals
+        </button>
+
+    </div>
+
+</div>
+
+<div class="input-area">
+
+    <div class="input-row">
+
+        <textarea
+            id="question"
+            placeholder="✨ Ask PersonaCore AI something about yourself..."
+            onkeydown="handleKey(event)"
+        ></textarea>
+
+        <button
+            class="send"
+            id="sendBtn"
+            onclick="sendMessage()"
+        >
+            ➤ Send
+        </button>
+
+    </div>
+
+    <div class="hint">
+        Press Enter to send · Shift + Enter for a new line
+    </div>
+
+</div>
+
+</section>
+
+<footer class="footer">
+
+    🧠 PersonaCore AI · Personal Identity Assistant<br>
+    <span id="footerRuntime">Powered by Qwen AI · Local Windows</span>
+
+</footer>
+
+</div>
+
+<script>
+
+// ============================================================
+// FLOATING PARTICLES
+// ============================================================
+
+const particleBox = document.getElementById("particles");
+
+for (let i = 0; i < 45; i++) {
+
+    const p = document.createElement("div");
+
+    p.className = "particle";
+
+    p.style.left = Math.random() * 100 + "%";
+
+    p.style.animationDuration =
+        (7 + Math.random() * 15) + "s";
+
+    p.style.animationDelay =
+        (-Math.random() * 20) + "s";
+
+    p.style.opacity = Math.random();
+
+    particleBox.appendChild(p);
+
+}
+
+// ============================================================
+// BROWSER CONVERSATION MEMORY
+// ============================================================
+
+const STORAGE_KEY = "personacore_private_chat_v4";
+
+let history = [];
+
+try {
+
+    const saved = localStorage.getItem(STORAGE_KEY);
+
+    if (saved) {
+
+        const parsed = JSON.parse(saved);
+
+        if (Array.isArray(parsed)) {
+
+            history = parsed.filter(
+                x =>
+                    x &&
+                    ["user", "assistant"].includes(x.role) &&
+                    typeof x.content === "string"
+            ).slice(-30);
+
+        }
+
+    }
+
+} catch (e) {
+
+    history = [];
+
+}
+
+let busy = false;
+
+const messages = document.getElementById("messages");
+const question = document.getElementById("question");
+const sendBtn = document.getElementById("sendBtn");
+
+function saveMemory() {
+
+    try {
+
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(history.slice(-30))
+        );
+
+    } catch (e) {
+
+        console.warn("Could not save browser memory.");
+
+    }
+
+}
+
+function scrollBottom() {
+    messages.scrollTop = messages.scrollHeight;
+}
+
+// ============================================================
+// CHAT DISPLAY
+// ============================================================
+
+function addMessage(role, text) {
+
+    document.getElementById("welcome")?.remove();
+
+    const wrapper = document.createElement("div");
+
+    wrapper.className = "message " + role;
+
+    const avatar = document.createElement("div");
+
+    avatar.className = "avatar";
+
+    avatar.textContent = role === "user" ? "👤" : "🧠";
+
+    const bubble = document.createElement("div");
+
+    bubble.className = "bubble";
+
+    const name = document.createElement("span");
+
+    name.className = "message-name";
+
+    name.textContent =
+        role === "user" ? "YOU" : "PERSONACORE AI";
+
+    const content = document.createElement("div");
+
+    content.textContent = text;
+
+    bubble.appendChild(name);
+    bubble.appendChild(content);
+
+    wrapper.appendChild(avatar);
+    wrapper.appendChild(bubble);
+
+    messages.appendChild(wrapper);
+
+    scrollBottom();
+
+}
+
+function showThinking() {
+
+    const wrapper = document.createElement("div");
+
+    wrapper.className = "message";
+
+    wrapper.id = "thinking";
+
+    wrapper.innerHTML = `
+        <div class="avatar">🧠</div>
+        <div class="bubble">
+            <span class="message-name">PERSONACORE AI</span>
+            <div class="typing">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <small style="color:#c4b5fd">Thinking...</small>
+        </div>
+    `;
+
+    messages.appendChild(wrapper);
+
+    scrollBottom();
+
+}
+
+function suggest(text) {
+
+    question.value = text;
+
+    question.focus();
+
+}
+
+function handleKey(event) {
+
+    if (
+        event.key === "Enter" &&
+        !event.shiftKey
+    ) {
+
+        event.preventDefault();
+
+        sendMessage();
+
+    }
+
+}
+
+// RESTORE PREVIOUS CONVERSATION
+
+history.forEach(item => {
+
+    addMessage(item.role, item.content);
+
+});
+
+// FALLBACK: RESTORE FROM LOCAL SERVER MEMORY FILE IF BROWSER STORAGE IS EMPTY
+
+async function restoreServerMemory() {
+
+    if (history.length > 0) return;
+
+    try {
+
+        const res = await fetch("/memory");
+        if (!res.ok) return;
+
+        const data = await res.json();
+        if (Array.isArray(data.history) && data.history.length > 0) {
+
+            history = data.history.filter(
+                x =>
+                    x &&
+                    ["user", "assistant"].includes(x.role) &&
+                    typeof x.content === "string"
+            ).slice(-30);
+
+            if (history.length > 0) {
+                saveMemory();
+                history.forEach(item => addMessage(item.role, item.content));
+            }
+
+        }
+
+    } catch (e) {
+        // Silent fallback
+    }
+
+}
+
+restoreServerMemory();
+
+// CHECK LOCAL MODEL STATUS (keeps original badge layout intact)
+
+async function refreshStatus() {
+
+    const badge = document.getElementById("statusBadge");
+    const statusText = document.getElementById("statusText");
+    const footerRuntime = document.getElementById("footerRuntime");
+
+    try {
+
+        const res = await fetch("/status");
+        if (!res.ok) return;
+
+        const data = await res.json();
+
+        if (data.ready) {
+            statusText.textContent = "AI Assistant Ready";
+            badge.title = `${data.backend} · ${data.model}`;
+            footerRuntime.textContent = `Powered by ${data.model} · Local Windows (${data.backend})`;
+        } else {
+            statusText.textContent = "Model Setup Needed";
+            badge.title = data.detail || "Start Ollama with qwen2.5:1.5b or configure a compatible local backend.";
+            footerRuntime.textContent = "Powered by Qwen AI · Local Windows";
+        }
+
+    } catch (e) {
+        // Ignore transient status fetch issues
+    }
+
+}
+
+refreshStatus();
+
+// ============================================================
+// SEND MESSAGE
+// ============================================================
+
+async function sendMessage() {
+
+    const text = question.value.trim();
+
+    if (!text || busy) return;
+
+    busy = true;
+
+    sendBtn.disabled = true;
+
+    sendBtn.textContent = "⏳";
+
+    question.value = "";
+
+    history.push({
+        role: "user",
+        content: text
+    });
+
+    saveMemory();
+
+    addMessage("user", text);
+
+    showThinking();
+
+    try {
+
+        const response = await fetch("/chat", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+
+                message: text,
+
+                history: history.slice(0, -1)
+
+            })
+
+        });
+
+        const data = await response.json();
+
+        document.getElementById("thinking")?.remove();
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.error || "Server error"
+            );
+
+        }
+
+        history.push({
+
+            role: "assistant",
+
+            content: data.answer
+
+        });
+
+        history = history.slice(-30);
+
+        saveMemory();
+
+        addMessage("assistant", data.answer);
+
+        refreshStatus();
+
+    } catch (error) {
+
+        document.getElementById("thinking")?.remove();
+
+        history.pop();
+
+        saveMemory();
+
+        addMessage(
+            "assistant",
+            "⚠️ Something went wrong: " +
+            error.message +
+            "\nPlease check whether your local PersonaCore AI server is running."
+        );
+
+        refreshStatus();
+
+    } finally {
+
+        busy = false;
+
+        sendBtn.disabled = false;
+
+        sendBtn.textContent = "➤ Send";
+
+        question.focus();
+
+    }
+
+}
+
+// ============================================================
+// CLEAR MEMORY
+// ============================================================
+
+function clearChat() {
+
+    if (busy) return;
+
+    if (!confirm("Clear your saved conversation memory?")) {
+        return;
+    }
+
+    history = [];
+
+    localStorage.removeItem(STORAGE_KEY);
+
+    fetch("/clear", { method: "POST" }).catch(() => {});
+
+    messages.innerHTML = `
+        <div class="welcome" id="welcome">
+            <div class="big">✨</div>
+            <h2>Welcome to PersonaCore AI!</h2>
+            <p>Your personal AI assistant is ready.</p>
+        </div>
+    `;
+
+}
+
+</script>
+
+</body>
+</html>
